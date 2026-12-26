@@ -4,6 +4,13 @@ An AI-assisted business intelligence application that calculates weekly revenue 
 
 The workflow uses DuckDB for deterministic KPI and drill-down analysis, LangGraph to coordinate nodes and conditional routing, and OpenAI with Pydantic-structured output to generate the executive brief.
 
+## Stakeholder Pain Points
+
+- Eliminates hours of manual weekly variance investigation by separating deterministic SQL/statistical math from LLM narrative synthesis.
+- Helps executives identify revenue anomalies quickly instead of reviewing long tables of weekly KPIs.
+- Replaces ad hoc root-cause analysis with an automated regional and product-level drill-down.
+- Provides consistent, structured executive summaries that can be reviewed and shared without relying on manual report rewriting.
+
 ## Features
 
 - Builds sample weekly sales data for East and West regions
@@ -30,6 +37,8 @@ The workflow uses DuckDB for deterministic KPI and drill-down analysis, LangGrap
 ## Workflow Architecture
 
 ![Workflow Architecture](./Workflow-Architecture-Diagram.png)
+
+All math and anomaly detection run deterministically in DuckDB/Pandas; GPT-4o is restricted to synthesis and executive communication.
 
 ## Project Structure
 
@@ -119,7 +128,7 @@ The dashboard displays:
 
 The generated Streamlit dashboard report is available as a PDF:
 
-[Automated_BI_Narative_Anomaly_Investigation.pdf](./outputs/reports/Automated_BI_Narative_Anomaly_Investigation.pdf)
+[Automated_BI_Narrative_Anomaly_Investigation.pdf](./outputs/reports/Automated_BI_Narrative_Anomaly_Investigation.pdf)
 
 ### Dashboard Preview
 
@@ -178,3 +187,10 @@ The regional drill-down compares the latest anomaly week with the previous week.
 - python-dotenv
 - Streamlit
 - Plotly
+
+## Next Steps / Limitations
+
+- This project uses synthetic weekly sales data generated in DuckDB; it does not currently connect to production BI or warehouse systems.
+- Production use would add Snowflake or BigQuery connectivity for source ingestion and scalable KPI computation.
+- Slack or email alerting could notify stakeholders automatically when an anomaly is detected.
+- Expand `pytest` unit coverage for KPI calculations, anomaly thresholds, conditional routing, structured LLM output, and regional drill-down logic.
